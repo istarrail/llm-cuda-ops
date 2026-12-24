@@ -1,0 +1,294 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "peak_bw_gbs": 256.0,
+  "pytorch": "2.8.0+cu128",
+  "add_rmsnorm_4way": [
+    {
+      "tokens": 1,
+      "eager_us": 32.77,
+      "compile_us": 8.19,
+      "triton_us": 6.14,
+      "cuda_us": 7.17,
+      "cuda_vs_eager": 4.57,
+      "cuda_vs_triton": 0.86,
+      "cuda_bw_gbs": 5.0,
+      "cuda_bw_util_pct": 2.0
+    },
+    {
+      "tokens": 16,
+      "eager_us": 33.79,
+      "compile_us": 9.22,
+      "triton_us": 7.17,
+      "cuda_us": 8.19,
+      "cuda_vs_eager": 4.13,
+      "cuda_vs_triton": 0.88,
+      "cuda_bw_gbs": 56.9,
+      "cuda_bw_util_pct": 22.2
+    },
+    {
+      "tokens": 64,
+      "eager_us": 48.13,
+      "compile_us": 12.29,
+      "triton_us": 13.31,
+      "cuda_us": 19.46,
+      "cuda_vs_eager": 2.47,
+      "cuda_vs_triton": 0.68,
+      "cuda_bw_gbs": 94.7,
+      "cuda_bw_util_pct": 37.0
+    },
+    {
+      "tokens": 256,
+      "eager_us": 102.4,
+      "compile_us": 47.1,
+      "triton_us": 40.96,
+      "cuda_us": 50.18,
+      "cuda_vs_eager": 2.04,
+      "cuda_vs_triton": 0.82,
+      "cuda_bw_gbs": 146.4,
+      "cuda_bw_util_pct": 57.2
+    },
+    {
+      "tokens": 1024,
+      "eager_us": 312.32,
+      "compile_us": 140.29,
+      "triton_us": 140.29,
+      "cuda_us": 142.34,
+      "cuda_vs_eager": 2.19,
+      "cuda_vs_triton": 0.99,
+      "cuda_bw_gbs": 206.3,
+      "cuda_bw_util_pct": 80.6
+    },
+    {
+      "tokens": 4096,
+      "eager_us": 2667.52,
+      "compile_us": 534.53,
+      "triton_us": 529.41,
+      "cuda_us": 532.48,
+      "cuda_vs_eager": 5.01,
+      "cuda_vs_triton": 0.99,
+      "cuda_bw_gbs": 220.6,
+      "cuda_bw_util_pct": 86.2
+    }
+  ],
+  "online_softmax": [
+    {
+      "tokens": 16,
+      "eager_us": 8.19,
+      "cuda_us": 8.19,
+      "speedup": 1.0,
+      "cuda_bw_gbs": 28.0
+    },
+    {
+      "tokens": 256,
+      "eager_us": 37.89,
+      "cuda_us": 21.5,
+      "speedup": 1.76,
+      "cuda_bw_gbs": 170.7
+    },
+    {
+      "tokens": 1024,
+      "eager_us": 112.64,
+      "cuda_us": 73.73,
+      "speedup": 1.53,
+      "cuda_bw_gbs": 199.1
+    },
+    {
+      "tokens": 4096,
+      "eager_us": 370.69,
+      "cuda_us": 266.24,
+      "speedup": 1.39,
+      "cuda_bw_gbs": 220.6
+    }
+  ],
+  "gemm": {
+    "M": 2048,
+    "N": 2048,
+    "K": 2048,
+    "cublas_fp32": {
+      "ms": 2.204,
+      "tflops": 7.79
+    },
+    "sgemm": [
+      {
+        "version": "v0",
+        "name": "v0: Naive Global",
+        "ms": 18.693,
+        "tflops": 0.92,
+        "pct_cublas": 11.8
+      },
+      {
+        "version": "v1",
+        "name": "v1: Smem Tiling 32x32",
+        "ms": 14.686,
+        "tflops": 1.17,
+        "pct_cublas": 15.0
+      },
+      {
+        "version": "v2",
+        "name": "v2: Reg Tile 8x8 + float4",
+        "ms": 2.34,
+        "tflops": 7.34,
+        "pct_cublas": 94.2
+      },
+      {
+        "version": "v3",
+        "name": "v3: Transposed BCF Smem",
+        "ms": 2.113,
+        "tflops": 8.13,
+        "pct_cublas": 104.3
+      },
+      {
+        "version": "v4",
+        "name": "v4: Double Buffering",
+        "ms": 1.844,
+        "tflops": 9.32,
+        "pct_cublas": 119.5
+      }
+    ],
+    "cublas_fp16": {
+      "ms": 0.595,
+      "tflops": 28.88
+    },
+    "hgemm_wmma": {
+      "ms": 0.649,
+      "tflops": 26.46,
+      "pct_cublas": 91.6
+    }
+  },
+  "w4a16_gemv": [
+    {
+      "layer": "O-Proj [3584->3584]",
+      "M": 1,
+      "N": 3584,
+      "K": 3584,
+      "fp16_cublas_us": 148.5,
+      "w4a16_cuda_us": 46.1,
+      "speedup": 3.22,
+      "fp16_bw_gbs": 173.1,
+      "w4a16_bw_gbs": 148.4,
+      "w4a16_bw_util_pct": 58.0
+    },
+    {
+      "layer": "O-Proj [3584->3584]",
+      "M": 2,
+      "N": 3584,
+      "K": 3584,
+      "fp16_cublas_us": 152.1,
+      "w4a16_cuda_us": 56.3,
+      "speedup": 2.7,
+      "fp16_bw_gbs": 169.1,
+      "w4a16_bw_gbs": 121.7,
+      "w4a16_bw_util_pct": 47.5
+    },
+    {
+      "layer": "O-Proj [3584->3584]",
+      "M": 4,
+      "N": 3584,
+      "K": 3584,
+      "fp16_cublas_us": 152.6,
+      "w4a16_cuda_us": 78.9,
+      "speedup": 1.93,
+      "fp16_bw_gbs": 168.8,
+      "w4a16_bw_gbs": 87.2,
+      "w4a16_bw_util_pct": 34.1
+    },
+    {
+      "layer": "Gate/Up [3584->18944]",
+      "M": 1,
+      "N": 18944,
+      "K": 3584,
+      "fp16_cublas_us": 588.7,
+      "w4a16_cuda_us": 208.9,
+      "speedup": 2.82,
+      "fp16_bw_gbs": 230.7,
+      "w4a16_bw_gbs": 172.9,
+      "w4a16_bw_util_pct": 67.5
+    },
+    {
+      "layer": "Gate/Up [3584->18944]",
+      "M": 2,
+      "N": 18944,
+      "K": 3584,
+      "fp16_cublas_us": 651.3,
+      "w4a16_cuda_us": 223.2,
+      "speedup": 2.92,
+      "fp16_bw_gbs": 208.6,
+      "w4a16_bw_gbs": 162.0,
+      "w4a16_bw_util_pct": 63.3
+    },
+    {
+      "layer": "Gate/Up [3584->18944]",
+      "M": 4,
+      "N": 18944,
+      "K": 3584,
+      "fp16_cublas_us": 653.3,
+      "w4a16_cuda_us": 340.0,
+      "speedup": 1.92,
+      "fp16_bw_gbs": 208.1,
+      "w4a16_bw_gbs": 106.6,
+      "w4a16_bw_util_pct": 41.7
+    },
+    {
+      "layer": "Down [18944->3584]",
+      "M": 1,
+      "N": 3584,
+      "K": 18944,
+      "fp16_cublas_us": 588.8,
+      "w4a16_cuda_us": 209.9,
+      "speedup": 2.8,
+      "fp16_bw_gbs": 230.7,
+      "w4a16_bw_gbs": 172.0,
+      "w4a16_bw_util_pct": 67.2
+    },
+    {
+      "layer": "Down [18944->3584]",
+      "M": 2,
+      "N": 3584,
+      "K": 18944,
+      "fp16_cublas_us": 656.4,
+      "w4a16_cuda_us": 228.4,
+      "speedup": 2.87,
+      "fp16_bw_gbs": 207.0,
+      "w4a16_bw_gbs": 158.3,
+      "w4a16_bw_util_pct": 61.9
+    },
+    {
+      "layer": "Down [18944->3584]",
+      "M": 4,
+      "N": 3584,
+      "K": 18944,
+      "fp16_cublas_us": 657.3,
+      "w4a16_cuda_us": 334.8,
+      "speedup": 1.96,
+      "fp16_bw_gbs": 206.9,
+      "w4a16_bw_gbs": 108.3,
+      "w4a16_bw_util_pct": 42.3
+    }
+  ],
+  "e2e_decoder_block": [
+    {
+      "batch_tokens": 1,
+      "fp16_us": 1967.6,
+      "cuda_w4a16_us": 621.1,
+      "speedup": 3.17,
+      "fp16_weight_mib": 444.5,
+      "w4a16_weight_mib": 118.1
+    },
+    {
+      "batch_tokens": 2,
+      "fp16_us": 2052.6,
+      "cuda_w4a16_us": 690.2,
+      "speedup": 2.97,
+      "fp16_weight_mib": 444.5,
+      "w4a16_weight_mib": 118.1
+    },
+    {
+      "batch_tokens": 4,
+      "fp16_us": 2057.2,
+      "cuda_w4a16_us": 1322.0,
+      "speedup": 1.56,
+      "fp16_weight_mib": 444.5,
+      "w4a16_weight_mib": 118.1
+    }
+  ]
+}
